@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vamsi Mallari | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.24);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --card: #111827;
+      --border: #1f2937;
+      --danger: #f97316;
+      --radius-lg: 18px;
+      --radius-xl: 28px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.65);
+      --transition-fast: 0.25s ease-out;
+      --transition-slow: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #4f46e5, #22c55e);
+      border-radius: 999px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Floating background orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.75;
+      z-index: -1;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .orb.orb-1 {
+      width: 400px;
+      height: 400px;
+      background: #4f46e5;
+      top: -80px;
+      left: -80px;
+      animation: float 16s ease-in-out infinite alternate;
+    }
+    .orb.orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #22c55e;
+      bottom: -100px;
+      right: -40px;
+      animation: float 20s ease-in-out infinite alternate;
+    }
+    .orb.orb-3 {
+      width: 260px;
+      height: 260px;
+      background: #f97316;
+      top: 40%;
+      right: 15%;
+      animation: float 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes float {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(40px, -60px, 0) scale(1.05);
+      }
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 6, 23, 0.96),
+        rgba(2, 6, 23, 0.8),
+        transparent
+      );
+      z-index: 50;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.6);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #a5b4fc, #4f46e5);
+      box-shadow: 0 0 22px rgba(79, 70, 229, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo-text-main {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .logo-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    nav a {
+      position: relative;
+      padding-bottom: 4px;
+      color: #e5e7eb;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background-image: linear-gradient(to right, #4f46e5, #22c55e);
+      transition: width var(--transition-fast);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #16a34a);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.8);
+    }
+
+    /* Layout */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+
+    section {
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 650;
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+      padding-top: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(20px);
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: conic-gradient(
+        from 180deg,
+        #4f46e5,
+        #22c55e,
+        #f97316,
+        #4f46e5
+      );
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4.1vw, 40px);
+      font-weight: 750;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span.gradient {
+      background: linear-gradient(to right, #a5b4fc, #22c55e, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.7);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 10% 10%, #4f46e5, #22c55e);
+      border: none;
+      box-shadow: 0 12px 32px rgba(79, 70, 229, 0.7);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.3), transparent 55%);
+      transform: translateX(-160%);
+      transition: transform 0.5s ease-out;
+      pointer-events: none;
+    }
+
+    .btn:hover::before {
+      transform: translateX(160%);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-icon {
+      font-size: 16px;
+    }
+
+    .hero-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-footer span.highlight {
+      color: #a5b4fc;
+    }
+
+    .hero-footer .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px dashed rgba(75, 85, 99, 0.8);
+    }
+
+    /* Hero right - Glass card with “orbit” tags */
+    .hero-right {
+      position: relative;
+      perspective: 1200px;
+    }
+
+    .profile-card {
+      position: relative;
+      border-radius: 26px;
+      background: radial-gradient(circle at top left, #111827, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4f46e5, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #f9fafb;
+      box-shadow: 0 12px 28px rgba(79, 70, 229, 0.8);
+    }
+
+    .profile-info-primary {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .profile-info-secondary {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .profile-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .profile-footer strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .orbit-label {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--muted);
+      font-size: 11px;
+      backdrop-filter: blur(16px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.85);
+      animation: orbit 12s linear infinite;
+    }
+
+    .orbit-label span.icon {
+      font-size: 13px;
+    }
+
+    .orbit-1 {
+      top: -10px;
+      right: 8px;
+    }
+    .orbit-2 {
+      bottom: -4px;
+      left: 6px;
+      animation-delay: -4s;
+    }
+    .orbit-3 {
+      bottom: 26%;
+      right: -10px;
+      animation-delay: -8s;
+    }
+
+    @keyframes orbit {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      50% {
+        transform: translate3d(6px, -3px, 0);
+      }
+      to {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    /* Sections: grid layout */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, #020617, #020617);
+      border: 1px solid var(--border);
+      padding: 16px 18px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.16), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card-caption {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 16px;
+      margin-top: 6px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      bottom: 4px;
+      width: 1px;
+      background: linear-gradient(to bottom, #4f46e5, #22c55e);
+      opacity: 0.6;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 14px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-bullet {
+      position: absolute;
+      left: -2px;
+      top: 4px;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #a5b4fc, #4f46e5);
+      box-shadow: 0 0 14px rgba(79, 70, 229, 0.9);
+    }
+
+    .timeline-role {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .timeline-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: 12px;
+      color: #d1d5db;
+    }
+
+    /* Skill chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .chip-strong {
+      border-color: rgba(79, 70, 229, 0.85);
+      color: #e5e7eb;
+      background: rgba(17, 24, 39, 0.95);
+    }
+
+    /* Project gallery */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, #020617, #020617);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      padding: 12px 12px 10px;
+      overflow: hidden;
+      cursor: default;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.8);
+      border-color: rgba(79, 70, 229, 0.9);
+    }
+
+    .project-pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .project-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 12px;
+      color: #d1d5db;
+      margin-bottom: 8px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 10px;
+    }
+
+    .project-tag {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .project-ribbon {
+      position: absolute;
+      right: -36px;
+      top: 10px;
+      background: linear-gradient(135deg, #22c55e, #4ade80);
+      color: #022c22;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 40px;
+      transform: rotate(38deg);
+      box-shadow: 0 10px 20px rgba(22, 163, 74, 0.6);
+    }
+
+    /* Achievements & extras */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .stat {
+      flex: 1 1 120px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, #020617, #020617);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 10px 11px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-number {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .pill-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Interests list */
+    .interest-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .interest-item {
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 8px 9px;
+    }
+
+    .interest-title {
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    /* Contact section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 800px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .contact-info {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .contact-label {
+      width: 70px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6b7280;
+    }
+
+    .contact-value {
+      color: #e5e7eb;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .field label {
+      color: var(--muted);
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      padding: 8px 10px;
+      color: #e5e7eb;
+      font-size: 12px;
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+        background var(--transition-fast), transform var(--transition-fast);
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: rgba(79, 70, 229, 0.9);
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.5);
+      background: #020617;
+      transform: translateY(-1px);
+    }
+
+    .contact-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    footer {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid rgba(15, 23, 42, 0.95);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), #020617);
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .nav-inner {
+        padding-inline: 14px;
+      }
+      main {
+        padding-inline: 14px;
+      }
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      nav ul {
+        display: none;
+      }
+      .nav-right {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-mark">V</div>
+        <div>
+          <div class="logo-text-main">Vamsi Mallari</div>
+          <div class="logo-text-sub">Embedded · IoT · Cybersecurity</div>
+        </div>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#achievements">Impact</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-dot"></div>
+        <span>Open for Internships</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="hero visible">
+      <div class="hero-left">
+        <div class="badge">
+          <div class="badge-dot"></div>
+          Engineering real-world solutions through code, collaboration & creativity
+        </div>
+
+        <h1 class="hero-title">
+          Building human‑centric<br />
+          <span class="gradient">Embedded & IoT systems</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Electronics and Communication Engineering undergraduate specializing in embedded systems, IoT prototyping, and smart safety solutions. Turning ideas into functional hardware that solves real‑world problems.
+        </p>
+
+        <div class="hero-meta">
+          <span>ECE @ RGUKT IIIT AP (2023–2027)</span>
+          <span>Cybersecurity Analyst Virtual Experience – TATA Forage</span>
+          <span>Club lead · Hackathon collaborator</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">
+            <span class="btn-icon">⚡</span>
+            Let’s build something
+          </a>
+          <a href="mailto:mallarivamsi924@gmail.com" class="btn">
+            <span class="btn-icon">✉️</span>
+            Mail me directly
+          </a>
+          <a href="https://github.com/VamsiMallari" target="_blank" class="btn">
+            <span class="btn-icon">🐙</span>
+            GitHub
+          </a>
+        </div>
+
+        <div class="hero-footer">
+          <span class="pill">Actively seeking remote embedded / IoT internships</span>
+          <span>Currently in Kurnool, India · Plays chess to sharpen focus.</span>
+        </div>
+      </div>
+
+      <div class="hero-right" id="tilt-card">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="avatar">V</div>
+            <div>
+              <div class="profile-info-primary">Embedded & IoT Engineer</div>
+              <div class="profile-info-secondary">
+                C / C++ · Python · ARM · Arduino · Raspberry Pi
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-tags">
+            <div class="tag">
+              <div class="tag-dot"></div>
+              Smart safety systems
+            </div>
+            <div class="tag">
+              <div class="tag-dot"></div>
+              Sensor integration
+            </div>
+            <div class="tag">
+              <div class="tag-dot"></div>
+              Cybersecurity awareness
+            </div>
+          </div>
+
+          <div class="profile-footer">
+            <div>
+              <div>Projects shipped</div>
+              <strong>Smart Helmet · Safety Gadget · Water Purity Kit</strong>
+            </div>
+            <div>
+              <div>Community impact</div>
+              <strong>100+ chess club members</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="orbit-label orbit-1">
+          <span class="icon">🛰️</span>
+          Real‑time GPS & GSM alerts
+        </div>
+        <div class="orbit-label orbit-2">
+          <span class="icon">♟️</span>
+          Strategic thinker · Chess player
+        </div>
+        <div class="orbit-label orbit-3">
+          <span class="icon">🤝</span>
+          Hackathon‑ready collaborator
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="section-label">Journey</div>
+      <div class="section-title">Experience & Education</div>
+      <div class="section-subtitle">
+        A blend of hands‑on virtual experience, rigorous ECE coursework, and self‑driven projects.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Professional & Virtual Experience</div>
+              <div class="card-caption">Learning by doing, in real‑world style scenarios.</div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-bullet"></div>
+              <div class="timeline-role">Cybersecurity Analyst Virtual Experience</div>
+              <div class="timeline-meta">TATA Forage · Apr 2025 · Online</div>
+              <div class="timeline-desc">
+                Completed practical tasks in Identity and Access Management (IAM), access strategy assessment, custom solution design, and secure platform integration workflows.
+              </div>
+              <div class="chip-row">
+                <div class="chip">IAM fundamentals</div>
+                <div class="chip">Security strategy</div>
+                <div class="chip">Access control</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Education</div>
+              <div class="card-caption">A strong foundation in ECE, math, and problem‑solving.</div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-bullet"></div>
+              <div class="timeline-role">B.Tech · ECE</div>
+              <div class="timeline-meta">Rajiv Gandhi University of Knowledge and Technologies (IIIT AP) · 2023 – 2027</div>
+              <div class="timeline-desc">
+                Core focus on embedded systems, communication systems, and signal processing, with hands‑on exposure to microcontrollers, robotics, and IoT.
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-bullet"></div>
+              <div class="timeline-role">PUC (Pre‑University Course)</div>
+              <div class="timeline-meta">RGUKT IIIT AP · 2021 – 2023</div>
+              <div class="timeline-desc">
+                Strengthened fundamentals in Physics, Mathematics, and Computer Science to support engineering depth.
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-bullet"></div>
+              <div class="timeline-role">10th Class</div>
+              <div class="timeline-meta">Montessorri Indus EM High School · 2019 – 2021</div>
+              <div class="timeline-desc">
+                Developed early interest in electronics, problem‑solving, and technology‑driven innovation.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-label">Showcase</div>
+      <div class="section-title">Selected Projects</div>
+      <div class="section-subtitle">
+        Hardware‑first prototypes that blend safety, sensing, and smart connectivity.
+      </div>
+
+      <div class="project-grid">
+        <div class="project-card">
+          <div class="project-ribbon">Expo Featured</div>
+          <div class="project-pill">IoT · Robotics · Sensors</div>
+          <div class="project-title">Water Purity Test Kit</div>
+          <div class="project-meta">2024 · Engineers Day Project Expo</div>
+          <div class="project-desc">
+            Designed an IoT‑enabled water purity kit that uses sensors and basic robotics to measure and visualize water quality, making environmental monitoring accessible and interactive.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">IoT</span>
+            <span class="project-tag">Sensors</span>
+            <span class="project-tag">Data acquisition</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-pill">Safety · Embedded · GPS/GSM</div>
+          <div class="project-title">Women’s Safety Gadget</div>
+          <div class="project-meta">2024 · Real‑time emergency alerts</div>
+          <div class="project-desc">
+            Portable device using GPS and GSM to send live location alerts during emergencies, triggered by a dedicated push button with buzzer feedback for instant response.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Arduino</span>
+            <span class="project-tag">GPS</span>
+            <span class="project-tag">GSM</span>
+            <span class="project-tag">Real‑time alerts</span>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-pill">Hackathon Prototype</div>
+          <div class="project-title">Smart Helmet System</div>
+          <div class="project-meta">2025 · Cross‑functional hackathon</div>
+          <div class="project-desc">
+            Collaborated with a team to build a smart helmet prototype using Arduino and safety sensors, targeting accident detection and rider‑focused safety enhancements.
+          </div>
+          <div class="project-tags">
+            <span class="project-tag">Embedded C</span>
+            <span class="project-tag">Sensor fusion</span>
+            <span class="project-tag">Team collaboration</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Certifications -->
+    <section id="skills">
+      <div class="section-label">Stack</div>
+      <div class="section-title">Skills & Certifications</div>
+      <div class="section-subtitle">
+        From low‑level firmware to high‑level system modeling and security awareness.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Technical Skills</div>
+              <div class="card-caption">Tools I reach for when building solutions.</div>
+            </div>
+          </div>
+
+          <div class="chip-row">
+            <div class="chip chip-strong">C</div>
+            <div class="chip chip-strong">C++</div>
+            <div class="chip chip-strong">Python</div>
+            <div class="chip">Embedded C</div>
+            <div class="chip">ARM‑based MCUs</div>
+            <div class="chip">Arduino</div>
+            <div class="chip">Raspberry Pi</div>
+            <div class="chip">FPGA</div>
+            <div class="chip">Verilog</div>
+            <div class="chip">MATLAB / Simulink</div>
+            <div class="chip">Arduino IDE</div>
+            <div class="chip">HTML</div>
+            <div class="chip">IoT & connectivity</div>
+            <div class="chip">Sensor integration</div>
+            <div class="chip">Circuit design</div>
+            <div class="chip">Hardware troubleshooting</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Certifications & Focus</div>
+              <div class="card-caption">Structured learning that complements hands‑on projects.</div>
+            </div>
+          </div>
+
+          <ul style="list-style:none; font-size:12px; color:#d1d5db; display:grid; gap:6px; margin-top:4px;">
+            <li>
+              <span class="pill-inline">🎓</span>
+              Artificial Intelligence Fundamentals – IBM SkillsBuild (Sep 2024)
+            </li>
+            <li>
+              <span class="pill-inline">🛡️</span>
+              Cybersecurity Analyst Virtual Experience – Forage (TATA) · Apr 2025
+            </li>
+          </ul>
+
+          <div class="chip-row" style="margin-top:10px;">
+            <div class="chip">AI fundamentals</div>
+            <div class="chip">Cybersecurity basics</div>
+            <div class="chip">Secure design mindset</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements, Interests, Extra -->
+    <section id="achievements">
+      <div class="section-label">Beyond Code</div>
+      <div class="section-title">Leadership, Achievements & Interests</div>
+      <div class="section-subtitle">
+        Technical depth paired with leadership, community engagement, and creative outlets.
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Key Achievements</div>
+              <div class="card-caption">Creating impact on and off campus.</div>
+            </div>
+          </div>
+
+          <ul style="list-style:none; font-size:12px; color:#d1d5db; display:grid; gap:8px; margin-top:4px;">
+            <li>
+              <strong>College Chess Club Founder:</strong>
+              Pioneered the club, attracting 100+ members in the first semester and helping organize 10+ tournaments per year.
+            </li>
+            <li>
+              <strong>Indian College Chess Championship:</strong>
+              Participated in the India‑level college championship conducted by chess.com, showcasing competitive and strategic mindset.
+            </li>
+            <li>
+              <strong>National Service Scheme (NSS):</strong>
+              Active member contributing to community service and social responsibility initiatives.
+            </li>
+            <li>
+              <strong>Smart Helmet Hackathon Team:</strong>
+              Collaborated with a cross‑functional team to design and prototype an Arduino‑based safety helmet system.
+            </li>
+          </ul>
+
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-number">100+</div>
+              <div>Chess club members impacted through events and tournaments.</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">10+</div>
+              <div>Student‑led chess tournaments organized annually on campus.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">What drives me</div>
+              <div class="card-caption">Interests that keep my thinking sharp and creative.</div>
+            </div>
+          </div>
+
+          <div class="interest-list">
+            <div class="interest-item">
+              <div class="interest-title">Chess</div>
+              <div>
+                I regularly play chess to sharpen focus, patience, and decision‑making under pressure.
+              </div>
+            </div>
+            <div class="interest-item">
+              <div class="interest-title">Music</div>
+              <div>
+                I explore diverse music genres to boost creativity, concentration, and overall well‑being.
+              </div>
+            </div>
+            <div class="interest-item">
+              <div class="interest-title">Club Leadership</div>
+              <div>
+                I enjoy leading and organizing events that encourage collaboration, learning, and knowledge‑sharing among peers.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-label">Connect</div>
+      <div class="section-title">Let’s build the next prototype</div>
+      <div class="section-subtitle">
+        Open to internships, freelance collaborations, and research‑oriented hardware projects.
+      </div>
+
+      <div class="contact-grid">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Contact Details</div>
+              <div class="card-caption">Reach out for opportunities or ideas.</div>
+            </div>
+          </div>
+
+          <div class="contact-info">
+            <div class="contact-row">
+              <div class="contact-label">Phone</div>
+              <div class="contact-value">
+                <a href="tel:+919908828975">+91 99088 28975</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <a href="mailto:mallarivamsi924@gmail.com">mallarivamsi924@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value">
+                <a href="https://www.linkedin.com/in/vamsi-mallari" target="_blank">
+                  linkedin.com/in/vamsi-mallari
+                </a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value">
+                <a href="https://github.com/VamsiMallari" target="_blank">
+                  github.com/VamsiMallari
+                </a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Location</div>
+              <div class="contact-value">
+                9/486-1 Mugathi Peta, Yemmiganur, Kurnool · 518360 · India
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Quick message</div>
+              <div class="card-caption">This is a front‑end demo form you can wire to any backend.</div>
+            </div>
+          </div>
+
+          <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks for reaching out! I will get back to you soon.');">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" rows="3" placeholder="Share your idea, problem, or opportunity..." required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit">
+              <span class="btn-icon">📨</span>
+              Send message
+            </button>
+            <div class="contact-note">
+              Prefer email? Write to <strong>mallarivamsi924@gmail.com</strong> with “Collab” in the subject line.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Designed & coded with curiosity by Vamsi Mallari · ©
+    <span id="year"></span>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Intersection Observer for smooth reveal
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+
+    // Nav active link update
+    const navLinks = document.querySelectorAll("header nav a");
+    const sectionOffsets = Array.from(sections).map((sec) => ({
+      id: sec.id,
+      offsetTop: sec.offsetTop,
+    }));
+
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 130;
+      let currentId = "hero";
+      for (const sec of sectionOffsets) {
+        if (scrollPos >= sec.offsetTop) {
+          currentId = sec.id;
+        }
+      }
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + currentId);
+      });
+    });
+
+    // Soft tilt effect on hero card
+    const tiltCard = document.getElementById("tilt-card");
+    if (tiltCard) {
+      tiltCard.addEventListener("mousemove", (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const rotateX = ((y - rect.height / 2) / rect.height) * -8;
+        const rotateY = ((x - rect.width / 2) / rect.width) * 8;
+        tiltCard.querySelector(".profile-card").style.transform =
+          "rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) translateZ(12px)";
+      });
+      tiltCard.addEventListener("mouseleave", () => {
+        tiltCard.querySelector(".profile-card").style.transform =
+          "rotateX(0deg) rotateY(0deg) translateZ(0)";
+      });
+    }
+  </script>
+</body>
+</html>
+
